@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FITZONE | Fitness Dashboard</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family: Arial, sans-serif;
+  background:#101510;
+  color:white;
+}
+header {
+  padding:22px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #293329;
+}
+.logo {font-size:25px;font-weight:bold;color:#a5ed54;}
+nav a {
+  color:#ddd;text-decoration:none;
+  margin-left:22px;font-size:14px;
+}
+.container {max-width:1100px;margin:auto;padding:35px 20px;}
+.hero {
+  background:linear-gradient(120deg,#263c25,#18231a);
+  border-radius:20px;padding:40px;
+  margin-bottom:30px;
+}
+.hero h1 {font-size:38px;margin-bottom:12px;}
+.green {color:#a5ed54;}
+.hero p {color:#c1cbbf;line-height:1.7;}
+button {
+  background:#a5ed54;color:#172015;
+  border:none;padding:12px 20px;
+  border-radius:9px;font-weight:bold;
+  cursor:pointer;margin-top:20px;
+}
+h2 {margin:30px 0 18px;}
+.stats {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.stat,.workout {
+  background:#1c261d;border:1px solid #303d30;
+  border-radius:15px;padding:22px;
+}
+.stat h3 {font-size:26px;color:#a5ed54;margin:10px 0;}
+.workouts {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.workout .emoji {font-size:38px;}
+.workout h3 {margin:14px 0 8px;}
+.workout p {color:#aab5a9;font-size:14px;line-height:1.6;}
+.timer {
+  background:#1c261d;padding:30px;
+  border-radius:15px;text-align:center;
+}
+#time {font-size:55px;color:#a5ed54;margin:15px;}
+input {
+  padding:12px;border-radius:8px;
+  border:1px solid #52604f;background:#101510;
+  color:white;width:100%;margin-top:10px;
+}
+footer {text-align:center;padding:35px;color:#899489;}
+@media(max-width:700px) {
+  .stats,.workouts {grid-template-columns:1fr;}
+  nav {display:none;}
+  .hero h1 {font-size:29px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FITZONE.</div>
+  <nav>
+    <a href="#home">หน้าแรก</a>
+    <a href="#workouts">โปรแกรม</a>
+    <a href="#timer">จับเวลา</a>
+    <a href="#progress">ความก้าวหน้า</a>
+  </nav>
+</header>
+
+<div class="container">
+
+<section class="hero" id="home">
+  <h1>BUILD YOUR <span class="green">BODY.</span></h1>
+  <p>เริ่มต้นเปลี่ยนแปลงตัวเองวันนี้<br>
+  ออกกำลังกายอย่างสม่ำเสมอ เพื่อสุขภาพที่ดีขึ้น</p>
+  <button onclick="document.getElementById('workouts').scrollIntoView()">
+    เริ่มออกกำลังกาย →
+  </button>
+</section>
+
+<h2>📊 สถิติของคุณ</h2>
+<div class="stats">
+  <div class="stat">
+    <p>วันที่ออกกำลังกาย</p>
+    <h3 id="days">0 วัน</h3>
+    <small>จำนวนครั้งที่บันทึก</small>
+  </div>
+  <div class="stat">
+    <p>เวลาออกกำลังกาย</p>
+    <h3 id="minutes">0 นาที</h3>
+    <small>เวลาสะสมทั้งหมด</small>
+  </div>
+  <div class="stat">
+    <p>เป้าหมายต่อสัปดาห์</p>
+    <h3 id="goal">0 / 5</h3>
+    <small>ครั้งต่อสัปดาห์</small>
+  </div>
+</div>
+
+<h2 id="workouts">🏋️ โปรแกรมออกกำลังกาย</h2>
+<div class="workouts">
+
+  <div class="workout">
+    <div class="emoji">🏃</div>
+    <h3>Cardio</h3>
+    <p>วิ่ง กระโดดเชือก และออกกำลังกายเพิ่มความทนทาน</p>
+    <p>⏱ 20 นาที</p>
+    <button onclick="startWorkout('Cardio',20)">เลือกโปรแกรม</button>
+  </div>
+
+  <div class="workout">
+    <div class="emoji">💪</div>
+    <h3>Strength</h3>
+    <p>วิดพื้น Squat และ Plank เพื่อเพิ่มความแข็งแรง</p>
+    <p>⏱ 30 นาที</p>
+    <button onclick="startWorkout('Strength',30)">เลือกโปรแกรม</button>
+  </div>
+
+  <div class="workout">
+    <div class="emoji">🧘</div>
+    <h3>Yoga</h3>
+    <p>ฝึกความยืดหยุ่น ผ่อนคลาย และปรับสมดุลร่างกาย</p>
+    <p>⏱ 15 นาที</p>
+    <button onclick="startWorkout('Yoga',15)">เลือกโปรแกรม</button>
+  </div>
+
+</div>
+
+<h2 id="timer">⏱️ Workout Timer</h2>
+<div class="timer">
+  <p id="selected">เลือกโปรแกรมที่ต้องการก่อนเริ่ม</p>
+  <div id="time">00:00</div>
+  <button onclick="toggleTimer()" id="startBtn">เริ่มจับเวลา</button>
+  <button onclick="resetTimer()" style="background:#384638;color:white">
+    รีเซ็ต
+  </button>
+</div>
+
+<h2 id="progress">🎯 เป้าหมายของฉัน</h2>
+<div class="stat">
+  <p>บันทึกการออกกำลังกาย</p>
+  <input id="minutesInput" type="number"
+    placeholder="กรอกเวลาที่ออกกำลังกาย (นาที)" min="1">
+  <button onclick="saveWorkout()">บันทึกผลการออกกำลังกาย</button>
+  <p id="message" style="margin-top:15px;color:#a5ed54"></p>
+</div>
+
+<h2>💧 ดื่มน้ำกันเถอะ</h2>
+<div class="stat">
+  <h3 id="water">0 / 8 แก้ว</h3>
+  <p>เป้าหมายดื่มน้ำวันนี้</p>
+  <button onclick="addWater()">+ เพิ่ม 1 แก้ว</button>
+  <button onclick="resetWater()" style="background:#384638;color:white">รีเซ็ต</button>
+</div>
+
+</div>
+
+<footer>FITZONE. | YOUR HEALTH IS YOUR WEALTH.</footer>
+
+<script>
+let seconds = 0;
+let interval = null;
+let duration = 0;
+let water = 0;
+let selected = "";
+
+let totalMinutes = Number(localStorage.getItem("minutes")) || 0;
+let days = Number(localStorage.getItem("days")) || 0;
+
+function updateStats() {
+  document.getElementById("minutes").textContent =
+    totalMinutes + " นาที";
+  document.getElementById("days").textContent = days + " วัน";
+  document.getElementById("goal").textContent =
+    Math.min(days,5) + " / 5";
+}
+
+function startWorkout(name, mins) {
+  selected = name;
+  duration = mins * 60;
+  seconds = duration;
+  updateTimer();
+  document.getElementById("selected").textContent =
+    "โปรแกรม: " + name;
+  document.getElementById("timer").scrollIntoView();
+}
+
+function updateTimer() {
+  let m = Math.floor(seconds/60);
+  let s = seconds%60;
+  document.getElementById("time").textContent =
+    String(m).padStart(2,"0") + ":" +
+    String(s).padStart(2,"0");
+}
+
+function toggleTimer() {
+  if (!selected) {
+    alert("กรุณาเลือกโปรแกรมก่อน");
+    return;
+  }
+  if (interval) {
+    clearInterval(interval);
+    interval = null;
+    document.getElementById("startBtn").textContent = "ทำต่อ";
+  } else {
+    if (seconds <= 0) seconds = duration;
+    interval = setInterval(() => {
+      seconds--;
+      updateTimer();
+      if(seconds <= 0) {
+        clearInterval(interval);
+        interval = null;
+        alert("ออกกำลังกายสำเร็จ! เก่งมาก 🎉");
+        document.getElementById("startBtn").textContent = "เริ่มใหม่";
+      }
+    },1000);
+    document.getElementById("startBtn").textContent = "หยุดชั่วคราว";
+  }
+}
+
+function resetTimer() {
+  clearInterval(interval);
+  interval = null;
+  seconds = duration;
+  updateTimer();
+  document.getElementById("startBtn").textContent = "เริ่มจับเวลา";
+}
+
+function saveWorkout() {
+  let mins = Number(document.getElementById("minutesInput").value);
+  if(!mins || mins <= 0) {
+    alert("กรุณากรอกเวลาให้ถูกต้อง");
+    return;
+  }
+  totalMinutes += mins;
+  days++;
+  localStorage.setItem("minutes",totalMinutes);
+  localStorage.setItem("days",days);
+  updateStats();
+  document.getElementById("message").textContent =
+    "บันทึกสำเร็จ! วันนี้คุณทำได้ดีมาก 💚";
+  document.getElementById("minutesInput").value = "";
+}
+
+function addWater() {
+  water = Math.min(8,water+1);
+  document.getElementById("water").textContent = water+" / 8 แก้ว";
+}
+
+function resetWater() {
+  water=0;
+  document.getElementById("water").textContent="0 / 8 แก้ว";
+}
+
+updateStats();
+updateTimer();
+</script>
+</body>
+</html>
